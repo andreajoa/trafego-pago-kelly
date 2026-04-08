@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Gestão de Tráfego Pago</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a33;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --line: #263252;
+      --blue: #60a5fa;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #09101f 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero,
+    .section {
+      background: rgba(18, 26, 51, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.22);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 14px;
+      color: var(--white);
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .price-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .price-card {
+      background: linear-gradient(135deg, rgba(96,165,250,.10), rgba(34,197,94,.08));
+      border: 1px solid rgba(96,165,250,.25);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .price-card .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .price-card .value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: #dbe4f0;
+    }
+
+    .highlight {
+      border: 1px solid rgba(96,165,250,.35);
+      background: rgba(96,165,250,.08);
+    }
+
+    .warning {
+      border: 1px solid rgba(245,158,11,.30);
+      background: rgba(245,158,11,.08);
+    }
+
+    .success {
+      border: 1px solid rgba(34,197,94,.30);
+      background: rgba(34,197,94,.08);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 20px 0;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .grid,
+      .price-box {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Proposta de Gestão de Tráfego Pago</h1>
+      <p>
+        Esta proposta foi preparada para apresentar, de forma clara e profissional, o que está incluído
+        no trabalho de gestão de tráfego pago para a divulgação da apostila de imposto.
+      </p>
+      <p class="small">
+        O objetivo é mostrar que a gestão de tráfego não se resume apenas a colocar dinheiro em anúncios,
+        mas envolve toda uma estrutura estratégica, técnica e operacional para gerar resultados com mais eficiência.
+      </p>
+
+      <div class="price-box">
+        <div class="price-card">
+          <div class="label">Gestão mensal</div>
+          <div class="value">$800</div>
+          <p>Valor mensal pelo serviço de gestão completa de tráfego.</p>
+        </div>
+        <div class="price-card">
+          <div class="label">Investimento em anúncios</div>
+          <div class="value">$600</div>
+          <p>Valor mínimo mensal recomendado para rodar as campanhas.</p>
+        </div>
+        <div class="price-card">
+          <div class="label">Prazo mínimo</div>
+          <div class="value">3 meses</div>
+          <p>Período mínimo para estruturação, testes, aprendizado e otimização.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>O que está incluído na gestão de tráfego</h2>
+      <p>
+        A gestão de tráfego é um serviço completo, pensado para estruturar a operação de anúncios da forma correta,
+        acompanhar o comportamento do público e otimizar continuamente a performance das campanhas.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Estrutura inicial</h3>
+          <ul>
+            <li>Criação e organização da estrutura de anúncios.</li>
+            <li>Configuração da conta de anúncio, quando necessário.</li>
+            <li>Conexão entre Facebook, Instagram, site e demais ativos digitais.</li>
+            <li>Verificação e alinhamento técnico das integrações necessárias.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Configuração técnica</h3>
+          <ul>
+            <li>Instalação e configuração do rastreamento de eventos.</li>
+            <li>Mapeamento do comportamento do visitante dentro do site.</li>
+            <li>Configuração de métricas para acompanhar cliques, visitas, interesse e conversões.</li>
+            <li>Validação do fluxo para que os dados de campanha possam ser analisados corretamente.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Gestão estratégica</h3>
+          <ul>
+            <li>Planejamento das campanhas de acordo com o objetivo do produto.</li>
+            <li>Definição de públicos e segmentações.</li>
+            <li>Criação da lógica de campanha, conjuntos e anúncios.</li>
+            <li>Acompanhamento e otimização com base nos dados coletados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>O que também faz parte do trabalho</h2>
+      <p>
+        Para que o tráfego funcione, não basta apenas ativar anúncios. É necessário entender o site,
+        o comportamento das pessoas, os pontos de abandono e as oportunidades de melhoria para aumentar a conversão.
+      </p>
+
+      <ul>
+        <li>Análise do website para entender como o cliente navega e onde ele perde interesse.</li>
+        <li>Mapeamento das páginas para identificar pontos de melhoria no caminho até a compra.</li>
+        <li>Otimização da experiência da página com foco em conversão.</li>
+        <li>Organização das páginas principais relacionadas à venda do produto.</li>
+        <li>Manutenção e ajustes das páginas quando necessário para melhorar desempenho.</li>
+        <li>Acompanhamento do comportamento do público após clicar no anúncio.</li>
+        <li>Leitura de dados para entender quais campanhas, criativos ou públicos estão performando melhor.</li>
+        <li>Otimização contínua baseada no comportamento real do visitante.</li>
+        <li>Ajustes de campanha com foco em melhorar resultado e reduzir desperdício de verba.</li>
+      </ul>
+    </section>
+
+    <section class="section highlight">
+      <h2>Por que a gestão não é apenas “colocar dinheiro no anúncio”</h2>
+      <p>
+        Muitas vezes existe a impressão de que tráfego pago significa apenas adicionar um valor na plataforma e publicar.
+        Na prática, o resultado depende de uma estrutura muito maior.
+      </p>
+      <p>
+        Antes de gerar vendas com consistência, é preciso configurar corretamente a conta, conectar os ativos,
+        estruturar o rastreamento, entender o comportamento do cliente dentro do site, ajustar páginas,
+        analisar dados e otimizar constantemente com base no que está acontecendo.
+      </p>
+      <p>
+        Ou seja: o investimento no serviço não é apenas para “rodar anúncios”, mas para fazer toda a gestão técnica
+        e estratégica necessária para que os anúncios tenham mais chance de funcionar da forma correta.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Por que o investimento em anúncios é separado</h2>
+      <p>
+        O valor da gestão mensal e o valor investido em anúncios são coisas diferentes.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Gestão mensal</h3>
+          <p>
+            O valor de <strong>$800 por mês</strong> corresponde ao trabalho técnico, estratégico e operacional
+            de planejar, configurar, acompanhar, analisar e otimizar toda a operação de tráfego.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Investimento em mídia</h3>
+          <p>
+            O valor de <strong>$600 por mês</strong> é a verba mínima recomendada para ser investida diretamente
+            nas plataformas de anúncio, com o objetivo de gerar alcance, cliques, testes e conversões.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Separação correta</h3>
+          <p>
+            Essa separação é importante porque a verba de anúncio vai para a plataforma,
+            enquanto a gestão corresponde ao trabalho profissional realizado por mês.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section warning">
+      <h2>Por que o prazo mínimo é de 3 meses</h2>
+      <p>
+        O trabalho de tráfego pago precisa de tempo para ganhar consistência.
+        Um período muito curto normalmente não permite testar e otimizar de forma adequada.
+      </p>
+      <ul>
+        <li>No primeiro momento, é feita a estruturação técnica e estratégica.</li>
+        <li>Depois, começam os testes de campanhas, públicos, criativos e comportamento do visitante.</li>
+        <li>Em seguida, os dados são analisados para identificar o que está funcionando melhor.</li>
+        <li>Com base nisso, são feitas otimizações para melhorar o desempenho e a conversão.</li>
+      </ul>
+      <p>
+        Por esse motivo, o prazo mínimo recomendado é de <strong>3 meses</strong>, para que exista tempo suficiente
+        para estruturar, validar, ajustar e buscar resultados com mais inteligência.
+      </p>
+    </section>
+
+    <section class="section success">
+      <h2>Resumo da proposta</h2>
+      <ul>
+        <li><strong>Gestão de tráfego pago:</strong> $800 por mês.</li>
+        <li><strong>Investimento mínimo em anúncios:</strong> $600 por mês, pagos separadamente.</li>
+        <li><strong>Prazo mínimo:</strong> 3 meses.</li>
+        <li><strong>Pagamento:</strong> mensal.</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <p>
+        Esta proposta considera uma gestão completa, incluindo estruturação, configuração,
+        integração, rastreamento, análise do site, leitura de comportamento do público e otimização contínua.
+      </p>
+      <p>
+        A proposta foi pensada para que o produto tenha uma base mais profissional de divulgação
+        e para que as decisões de campanha sejam tomadas com base em dados reais, e não apenas em tentativa e erro.
+      </p>
+    </section>
+
+    <div class="footer">
+      Proposta de prestação de serviço com valor mensal e investimento em mídia separados, para maior clareza sobre escopo, execução e operação.
+    </div>
+  </div>
+</body>
+</html>
