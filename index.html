@@ -4,163 +4,413 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proposta de Gestão de Tráfego Pago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #121a33;
-      --muted: #94a3b8;
-      --text: #e5e7eb;
-      --line: #263252;
-      --blue: #60a5fa;
-      --green: #22c55e;
-      --yellow: #f59e0b;
-      --white: #ffffff;
+      --bg: #0f0b17;
+      --bg2: #161022;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --line: rgba(255,255,255,0.12);
+      --text: #f8f3ff;
+      --muted: #cbbfdd;
+      --soft: #eadff7;
+      --pink: #ff7eb6;
+      --rose: #ff9ac6;
+      --purple: #b68cff;
+      --lavender: #d9c3ff;
+      --gold: #ffd58a;
+      --green: #7ef0c2;
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: linear-gradient(180deg, #09101f 0%, #0f172a 100%);
       color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,126,182,.20), transparent 28%),
+        radial-gradient(circle at top right, rgba(182,140,255,.18), transparent 26%),
+        radial-gradient(circle at bottom center, rgba(126,240,194,.10), transparent 28%),
+        linear-gradient(180deg, #120d1c 0%, #0d0a14 100%);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 85%);
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 36px 20px 80px;
+      position: relative;
+      z-index: 2;
     }
 
-    .hero,
-    .section {
-      background: rgba(18, 26, 51, 0.84);
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 10px 40px rgba(0,0,0,.22);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
     }
 
-    .section {
-      margin-top: 24px;
+    .hero {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -90px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(255,126,182,.28), transparent 65%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      box-shadow: 0 0 18px rgba(255,126,182,.7);
     }
 
     h1, h2, h3 {
-      margin: 0 0 14px;
-      color: var(--white);
+      margin: 0 0 12px;
+      line-height: 1.15;
     }
 
     h1 {
-      font-size: 34px;
-      line-height: 1.1;
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      max-width: 760px;
+      letter-spacing: -.03em;
     }
 
     h2 {
-      font-size: 24px;
+      font-size: 28px;
+      letter-spacing: -.02em;
     }
 
     h3 {
       font-size: 18px;
     }
 
-    p {
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-
-    .small {
+    .lead {
+      max-width: 760px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 17px;
+      margin-top: 12px;
     }
 
-    .grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 18px;
+      margin-top: 28px;
     }
 
-    .card {
-      background: #0f172a;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
+    .mini-card,
+    .section,
+    .price-card,
+    .feature-card,
+    .highlight-card {
+      position: relative;
+      overflow: hidden;
     }
 
-    .price-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
+    .mini-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
     }
 
-    .price-card {
-      background: linear-gradient(135deg, rgba(96,165,250,.10), rgba(34,197,94,.08));
-      border: 1px solid rgba(96,165,250,.25);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .price-card .label {
+    .mini-card .label {
       color: var(--muted);
       font-size: 13px;
       margin-bottom: 8px;
     }
 
-    .price-card .value {
-      font-size: 28px;
+    .mini-card .value {
+      font-size: 34px;
       font-weight: 800;
-      color: var(--white);
-      margin-bottom: 6px;
+      letter-spacing: -.03em;
+      color: white;
+    }
+
+    .mini-card .desc {
+      color: var(--soft);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-header p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .kicker {
+      font-size: 13px;
+      color: var(--lavender);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 24px;
+      padding: 22px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,154,198,.35);
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 20px;
+      background: linear-gradient(135deg, rgba(255,126,182,.20), rgba(182,140,255,.20));
+      border: 1px solid rgba(255,255,255,.12);
     }
 
     ul {
       margin: 12px 0 0;
       padding-left: 18px;
+      color: var(--soft);
     }
 
     li {
+      margin-bottom: 10px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .price-card {
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(255,126,182,.18), rgba(182,140,255,.10));
+      border: 1px solid rgba(255,154,198,.30);
+      transform: scale(1.02);
+    }
+
+    .price-card .top {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
+
+    .price-card .big {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -.03em;
       margin-bottom: 8px;
-      color: #dbe4f0;
     }
 
-    .highlight {
-      border: 1px solid rgba(96,165,250,.35);
-      background: rgba(96,165,250,.08);
+    .price-card p {
+      color: var(--soft);
+      margin: 0;
     }
 
-    .warning {
-      border: 1px solid rgba(245,158,11,.30);
-      background: rgba(245,158,11,.08);
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
     }
 
-    .success {
-      border: 1px solid rgba(34,197,94,.30);
-      background: rgba(34,197,94,.08);
+    .highlight-card {
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,213,138,.12), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,213,138,.22);
     }
 
-    .divider {
-      height: 1px;
-      background: var(--line);
-      margin: 20px 0;
+    .notice {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(126,240,194,.08);
+      border: 1px solid rgba(126,240,194,.18);
+      color: var(--soft);
+    }
+
+    .final-box {
+      margin-top: 18px;
+      padding: 28px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(255,126,182,.20), transparent 35%),
+        linear-gradient(135deg, rgba(255,126,182,.16), rgba(182,140,255,.12));
+      border: 1px solid rgba(255,154,198,.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .final-price {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin: 8px 0 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .badge {
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--soft);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
     }
 
     .footer {
-      margin-top: 20px;
+      text-align: center;
       color: var(--muted);
       font-size: 13px;
+      margin-top: 24px;
+      opacity: .9;
     }
 
-    @media (max-width: 920px) {
-      .grid,
-      .price-box {
+    @media (max-width: 980px) {
+      .hero-grid,
+      .feature-grid,
+      .pricing,
+      .timeline {
         grid-template-columns: 1fr;
       }
 
       h1 {
+        font-size: 38px;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 20px 14px 60px;
+      }
+
+      .hero,
+      .section {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .final-price {
+        font-size: 30px;
+      }
+
+      .mini-card .value {
         font-size: 28px;
       }
     }
@@ -168,187 +418,241 @@
 </head>
 <body>
   <div class="wrap">
-    <section class="hero">
-      <h1>Proposta de Gestão de Tráfego Pago</h1>
-      <p>
-        Esta proposta foi preparada para apresentar, de forma clara e profissional, o que está incluído
-        no trabalho de gestão de tráfego pago para a divulgação da apostila de imposto.
-      </p>
-      <p class="small">
-        O objetivo é mostrar que a gestão de tráfego não se resume apenas a colocar dinheiro em anúncios,
-        mas envolve toda uma estrutura estratégica, técnica e operacional para gerar resultados com mais eficiência.
+    <section class="hero glass">
+      <div class="eyebrow">Proposta profissional de serviço</div>
+      <h1>Gestão de tráfego pago para divulgação da apostila de imposto</h1>
+      <p class="lead">
+        Esta proposta foi criada para mostrar com clareza o que está incluído no trabalho, como a operação é estruturada
+        e por que a gestão de tráfego exige acompanhamento técnico, estratégico e contínuo para gerar resultado.
       </p>
 
-      <div class="price-box">
-        <div class="price-card">
-          <div class="label">Gestão mensal</div>
-          <div class="value">$800</div>
-          <p>Valor mensal pelo serviço de gestão completa de tráfego.</p>
+      <div class="hero-grid">
+        <div class="stack">
+          <div class="mini-card">
+            <div class="label">Gestão mensal</div>
+            <div class="value">$800</div>
+            <div class="desc">Serviço completo de gestão, análise, configuração, acompanhamento e otimização.</div>
+          </div>
+          <div class="mini-card">
+            <div class="label">Investimento mínimo em anúncios</div>
+            <div class="value">$600</div>
+            <div class="desc">Valor recomendado para rodar campanhas de forma minimamente consistente.</div>
+          </div>
         </div>
-        <div class="price-card">
-          <div class="label">Investimento em anúncios</div>
-          <div class="value">$600</div>
-          <p>Valor mínimo mensal recomendado para rodar as campanhas.</p>
-        </div>
-        <div class="price-card">
-          <div class="label">Prazo mínimo</div>
+
+        <div class="mini-card" style="display:flex; flex-direction:column; justify-content:center;">
+          <div class="label">Prazo mínimo recomendado</div>
           <div class="value">3 meses</div>
-          <p>Período mínimo para estruturação, testes, aprendizado e otimização.</p>
+          <div class="desc">
+            Tempo necessário para estruturar, testar, validar, aprender com os dados e otimizar campanhas com mais precisão.
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>O que está incluído na gestão de tráfego</h2>
-      <p>
-        A gestão de tráfego é um serviço completo, pensado para estruturar a operação de anúncios da forma correta,
-        acompanhar o comportamento do público e otimizar continuamente a performance das campanhas.
-      </p>
+    <section class="section glass">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Escopo do serviço</div>
+          <h2>O que está incluído na gestão</h2>
+        </div>
+        <p>
+          O trabalho vai muito além de apenas ativar anúncios. Existe uma camada técnica, estratégica e operacional
+          que precisa ser feita para a campanha ter estrutura e direção.
+        </p>
+      </div>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Estrutura inicial</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">⚙️</div>
+          <h3>Estrutura técnica</h3>
           <ul>
             <li>Criação e organização da estrutura de anúncios.</li>
-            <li>Configuração da conta de anúncio, quando necessário.</li>
-            <li>Conexão entre Facebook, Instagram, site e demais ativos digitais.</li>
-            <li>Verificação e alinhamento técnico das integrações necessárias.</li>
+            <li>Configuração da conta de anúncio, se necessário.</li>
+            <li>Conexão entre Facebook, Instagram, site e ativos digitais.</li>
+            <li>Preparação da base técnica para rodar campanhas corretamente.</li>
           </ul>
         </div>
 
-        <div class="card">
-          <h3>Configuração técnica</h3>
+        <div class="feature-card">
+          <div class="icon">📊</div>
+          <h3>Rastreamento e dados</h3>
           <ul>
-            <li>Instalação e configuração do rastreamento de eventos.</li>
-            <li>Mapeamento do comportamento do visitante dentro do site.</li>
-            <li>Configuração de métricas para acompanhar cliques, visitas, interesse e conversões.</li>
-            <li>Validação do fluxo para que os dados de campanha possam ser analisados corretamente.</li>
+            <li>Instalação e configuração do rastreamento.</li>
+            <li>Mapeamento do comportamento do visitante no site.</li>
+            <li>Leitura de cliques, visitas, intenção e conversão.</li>
+            <li>Validação do fluxo para decisões baseadas em dados reais.</li>
           </ul>
         </div>
 
-        <div class="card">
+        <div class="feature-card">
+          <div class="icon">🎯</div>
           <h3>Gestão estratégica</h3>
           <ul>
-            <li>Planejamento das campanhas de acordo com o objetivo do produto.</li>
+            <li>Planejamento das campanhas com foco no produto.</li>
             <li>Definição de públicos e segmentações.</li>
-            <li>Criação da lógica de campanha, conjuntos e anúncios.</li>
-            <li>Acompanhamento e otimização com base nos dados coletados.</li>
+            <li>Estruturação de campanhas, conjuntos e anúncios.</li>
+            <li>Otimização contínua com base em performance real.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>O que também faz parte do trabalho</h2>
-      <p>
-        Para que o tráfego funcione, não basta apenas ativar anúncios. É necessário entender o site,
-        o comportamento das pessoas, os pontos de abandono e as oportunidades de melhoria para aumentar a conversão.
-      </p>
+    <section class="section glass">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Entendimento do funil</div>
+          <h2>O que também precisa acontecer para o tráfego funcionar</h2>
+        </div>
+        <p>
+          Para vender, não basta gerar clique. É preciso entender a jornada do cliente e melhorar os pontos que interferem na conversão.
+        </p>
+      </div>
 
-      <ul>
-        <li>Análise do website para entender como o cliente navega e onde ele perde interesse.</li>
-        <li>Mapeamento das páginas para identificar pontos de melhoria no caminho até a compra.</li>
-        <li>Otimização da experiência da página com foco em conversão.</li>
-        <li>Organização das páginas principais relacionadas à venda do produto.</li>
-        <li>Manutenção e ajustes das páginas quando necessário para melhorar desempenho.</li>
-        <li>Acompanhamento do comportamento do público após clicar no anúncio.</li>
-        <li>Leitura de dados para entender quais campanhas, criativos ou públicos estão performando melhor.</li>
-        <li>Otimização contínua baseada no comportamento real do visitante.</li>
-        <li>Ajustes de campanha com foco em melhorar resultado e reduzir desperdício de verba.</li>
-      </ul>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">🧭</div>
+          <h3>Mapeamento do website</h3>
+          <ul>
+            <li>Análise das páginas para entender o caminho do cliente.</li>
+            <li>Identificação de pontos de perda de interesse.</li>
+            <li>Leitura do comportamento do usuário dentro do site.</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">✨</div>
+          <h3>Otimização de conversão</h3>
+          <ul>
+            <li>Ajustes estratégicos nas páginas principais.</li>
+            <li>Melhorias com foco em clareza, confiança e conversão.</li>
+            <li>Refinamento da experiência do visitante após o clique.</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🔍</div>
+          <h3>Leitura de comportamento</h3>
+          <ul>
+            <li>Análise de como o público reage às campanhas.</li>
+            <li>Identificação dos melhores criativos e públicos.</li>
+            <li>Otimização baseada no comportamento real do cliente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice">
+        Em outras palavras: a gestão de tráfego envolve estrutura, rastreamento, comportamento, páginas, análise e otimização.
+        Não é apenas definir um orçamento na plataforma e deixar rodando.
+      </div>
     </section>
 
-    <section class="section highlight">
-      <h2>Por que a gestão não é apenas “colocar dinheiro no anúncio”</h2>
-      <p>
-        Muitas vezes existe a impressão de que tráfego pago significa apenas adicionar um valor na plataforma e publicar.
-        Na prática, o resultado depende de uma estrutura muito maior.
-      </p>
-      <p>
-        Antes de gerar vendas com consistência, é preciso configurar corretamente a conta, conectar os ativos,
-        estruturar o rastreamento, entender o comportamento do cliente dentro do site, ajustar páginas,
-        analisar dados e otimizar constantemente com base no que está acontecendo.
-      </p>
-      <p>
-        Ou seja: o investimento no serviço não é apenas para “rodar anúncios”, mas para fazer toda a gestão técnica
-        e estratégica necessária para que os anúncios tenham mais chance de funcionar da forma correta.
-      </p>
-    </section>
+    <section class="section glass">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Investimento e operação</div>
+          <h2>Como funciona a proposta financeira</h2>
+        </div>
+        <p>
+          O valor do serviço e o valor investido em anúncios são separados, porque representam funções diferentes dentro da operação.
+        </p>
+      </div>
 
-    <section class="section">
-      <h2>Por que o investimento em anúncios é separado</h2>
-      <p>
-        O valor da gestão mensal e o valor investido em anúncios são coisas diferentes.
-      </p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>Gestão mensal</h3>
+      <div class="pricing">
+        <div class="price-card">
+          <div class="top">Gestão mensal</div>
+          <div class="big">$800</div>
           <p>
-            O valor de <strong>$800 por mês</strong> corresponde ao trabalho técnico, estratégico e operacional
-            de planejar, configurar, acompanhar, analisar e otimizar toda a operação de tráfego.
+            Corresponde ao trabalho profissional de planejar, configurar, acompanhar, analisar e otimizar toda a operação.
           </p>
         </div>
 
-        <div class="card">
-          <h3>Investimento em mídia</h3>
+        <div class="price-card featured">
+          <div class="top">Investimento em anúncios</div>
+          <div class="big">$600</div>
           <p>
-            O valor de <strong>$600 por mês</strong> é a verba mínima recomendada para ser investida diretamente
-            nas plataformas de anúncio, com o objetivo de gerar alcance, cliques, testes e conversões.
+            Valor mínimo recomendado para rodar campanhas com capacidade real de teste, distribuição e aprendizado.
           </p>
         </div>
 
-        <div class="card">
-          <h3>Separação correta</h3>
+        <div class="price-card">
+          <div class="top">Forma de pagamento</div>
+          <div class="big">Mensal</div>
           <p>
-            Essa separação é importante porque a verba de anúncio vai para a plataforma,
-            enquanto a gestão corresponde ao trabalho profissional realizado por mês.
+            A gestão é cobrada mensalmente, e a verba de anúncios é investida separadamente na plataforma.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section warning">
-      <h2>Por que o prazo mínimo é de 3 meses</h2>
-      <p>
-        O trabalho de tráfego pago precisa de tempo para ganhar consistência.
-        Um período muito curto normalmente não permite testar e otimizar de forma adequada.
-      </p>
-      <ul>
-        <li>No primeiro momento, é feita a estruturação técnica e estratégica.</li>
-        <li>Depois, começam os testes de campanhas, públicos, criativos e comportamento do visitante.</li>
-        <li>Em seguida, os dados são analisados para identificar o que está funcionando melhor.</li>
-        <li>Com base nisso, são feitas otimizações para melhorar o desempenho e a conversão.</li>
-      </ul>
-      <p>
-        Por esse motivo, o prazo mínimo recomendado é de <strong>3 meses</strong>, para que exista tempo suficiente
-        para estruturar, validar, ajustar e buscar resultados com mais inteligência.
-      </p>
+    <section class="section glass">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Prazo mínimo</div>
+          <h2>Por que o contrato precisa ser de 3 meses</h2>
+        </div>
+        <p>
+          Tráfego pago precisa de tempo para sair da fase de configuração e teste e entrar em uma fase mais inteligente de otimização.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="highlight-card">
+          <h3>Mês 1</h3>
+          <p>Estruturação técnica, organização da operação, configuração, integração e início das campanhas.</p>
+        </div>
+
+        <div class="highlight-card">
+          <h3>Mês 2</h3>
+          <p>Leitura de dados, testes de públicos, análise de comportamento e primeiros ajustes mais consistentes.</p>
+        </div>
+
+        <div class="highlight-card">
+          <h3>Mês 3</h3>
+          <p>Otimização com mais maturidade, ajustes baseados em aprendizado real e melhora progressiva da performance.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        Por isso, o prazo mínimo recomendado é de 3 meses: para estruturar, testar, aprender com os dados e otimizar com mais inteligência.
+      </div>
     </section>
 
-    <section class="section success">
-      <h2>Resumo da proposta</h2>
-      <ul>
-        <li><strong>Gestão de tráfego pago:</strong> $800 por mês.</li>
-        <li><strong>Investimento mínimo em anúncios:</strong> $600 por mês, pagos separadamente.</li>
-        <li><strong>Prazo mínimo:</strong> 3 meses.</li>
-        <li><strong>Pagamento:</strong> mensal.</li>
-      </ul>
+    <section class="section glass">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Resumo final</div>
+          <h2>Investimento proposto</h2>
+        </div>
+        <p>
+          A proposta abaixo considera uma gestão completa, com acompanhamento contínuo e estrutura profissional para o produto.
+        </p>
+      </div>
 
-      <div class="divider"></div>
+      <div class="final-box">
+        <div class="kicker" style="color:#fff; opacity:.9;">Proposta mensal</div>
+        <div class="final-price">$800/mês + $600/mês em anúncios</div>
+        <p>
+          O valor de <strong>$800 por mês</strong> corresponde à gestão completa de tráfego pago.
+          O valor de <strong>$600 por mês</strong> é o investimento mínimo recomendado em mídia, pago separadamente.
+        </p>
+        <p>
+          O prazo mínimo recomendado para este trabalho é de <strong>3 meses</strong>, com pagamento mensal.
+        </p>
 
-      <p>
-        Esta proposta considera uma gestão completa, incluindo estruturação, configuração,
-        integração, rastreamento, análise do site, leitura de comportamento do público e otimização contínua.
-      </p>
-      <p>
-        A proposta foi pensada para que o produto tenha uma base mais profissional de divulgação
-        e para que as decisões de campanha sejam tomadas com base em dados reais, e não apenas em tentativa e erro.
-      </p>
+        <div class="badge-row">
+          <div class="badge">Gestão estratégica</div>
+          <div class="badge">Configuração técnica</div>
+          <div class="badge">Rastreamento</div>
+          <div class="badge">Otimização de campanhas</div>
+          <div class="badge">Análise do website</div>
+          <div class="badge">Acompanhamento contínuo</div>
+        </div>
+      </div>
     </section>
 
     <div class="footer">
-      Proposta de prestação de serviço com valor mensal e investimento em mídia separados, para maior clareza sobre escopo, execução e operação.
+      Proposta comercial preparada para apresentação clara, elegante e profissional do serviço de gestão de tráfego pago.
     </div>
   </div>
 </body>
